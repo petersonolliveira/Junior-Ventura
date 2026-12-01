@@ -10,7 +10,7 @@ const attributionParams = new URLSearchParams(window.location.search);
   const value = attributionParams.get(key);
   if (value) funnelUrl.searchParams.set(key, value);
 });
-document.querySelectorAll('a').forEach(link => { link.href = funnelUrl.href; });
+document.querySelectorAll('a:not([data-preserve-href])').forEach(link => { link.href = funnelUrl.href; });
 document.querySelector('#year').textContent = new Date().getFullYear();
 const icons = {
 document: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
